@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRide Bangladesh - পরিবেশবান্ধব স্মার্ট যাতায়াত</title>
+    <!-- Tailwind CSS for Professional UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .green-gradient {
+            background: linear-gradient(135deg, #115e59 0%, #047857 100%);
+        }
+
+        /* Professional animations (no external deps) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px) scale(0.99);
+            transition: opacity 700ms ease, transform 700ms ease;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes floaty {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        .floaty {
+            animation: floaty 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 0 rgba(16,185,129,0)); }
+            50% { filter: drop-shadow(0 0 22px rgba(16,185,129,0.35)); }
+        }
+        .glowPulse {
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-green-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bicycle text-emerald-600 text-3xl"></i>
+                <span class="text-2xl font-bold tracking-tight text-emerald-800 font-['Poppins']">SmartRide <span class="text-emerald-600"> BD</span></span>
+            </div>
+            <nav class="hidden md:flex space-x-8 font-semibold text-gray-600">
+                <a href="#about" class="hover:text-emerald-600 transition">পরিচিতি</a>
+                <a href="#benefits" class="hover:text-emerald-600 transition">উপকারিতা</a>
+                <a href="#features" class="hover:text-emerald-600 transition">ফিচারসমূহ</a>
+                <a href="#finance" class="hover:text-emerald-600 transition">Financial Analysis</a>
+            </nav>
+            <a href="#app" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-full font-bold shadow-md transition transform hover:-translate-y-0.5">
+                Download App
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-white overflow-hidden py-20 border-b border-gray-100">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 space-y-6 text-center md:text-left z-10">
+                <span class="bg-emerald-100 text-emerald-800 text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Smart Ride, Green Bangladesh</span>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                    ঢাকার জ্যাম এড়াতে <br>
+                    <span class="text-emerald-600">SmartRide</span> ই সেরা সমাধান
+                </h1>
+                <p class="text-gray-600 text-lg max-w-lg">
+                    ঢাকা শহরের 'Last-Mile' কানেক্টিভিটি নিশ্চিত করতে আমরা নিয়ে এসেছি সম্পূর্ণ পরিবেশবান্ধব, আইওটি (IoT) নিয়ন্ত্রিত ই-বাইক শেয়ারিং সার্ভিস। রিকশা বা অটোরিকশার চেয়ে ৬০% সাশ্রয়ী ভাড়ায় জ্যামমুক্ত যাতায়াত করুন।
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
+                    <a href="#about" class="green-gradient text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:opacity-95 transition text-center">বিস্তারিত জানুন</a>
+                    <a href="#benefits" class="bg-white border-2 border-emerald-600 text-emerald-700 font-bold px-8 py-3.5 rounded-xl hover:bg-emerald-50 transition text-center">কেন আমরা সেরা?</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center relative">
+                <!-- Decorative Circle Background -->
+                <div class="absolute w-72 h-72 bg-emerald-100 rounded-full blur-3xl opacity-60 bottom-10 right-10"></div>
+                <!-- Premium Vector Icon Representation -->
+                <div class="p-12 bg-emerald-50 rounded-2xl border border-emerald-100 shadow-inner text-center transform hover:scale-105 transition duration-300 glowPulse reveal">
+                    <i class="fa-solid fa-charging-station text-emerald-600 text-9xl mb-6"></i>
+                    <p class="font-bold text-xl text-emerald-800">100% App-Based Electric Bike Network</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Concept / About Section -->
+    <section id="about" class="py-20 bg-emerald-50/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ব্যবসার সংক্ষিপ্ত বিবরণ (Business Overview)</h2>
+                <p class="text-gray-600">SmartRide BD কীভাবে ঢাকার ক্ষুদ্র-যাতায়াত ব্যবস্থায় এক বৈপ্লবিক পরিবর্তন আনছে তা এক নজরে দেখে নিন।</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-rocket text-emerald-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">আইডিয়ার মূল ভিত্তি</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">মেট্রো স্টেশন ও বাস স্ট্যান্ডের আশেপাশে আমাদের "স্মার্ট হাব" থাকবে। অ্যাপের মাধ্যমে কিউআর কোড স্ক্যান করে আনলক করুন এবং গন্তব্যে গিয়ে আরেকটি হাবে রেখে দিন।</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-id-card text-emerald-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">উদ্যোক্তার পরিচিতি</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">উদ্যোগটি পরিচালনা করছেন বিবিএ (ফিন্যান্স ও ব্যাংকিং) ব্যাকগ্রাউন্ডের দক্ষ টিম, যারা আইটি সলিউশন এবং আধুনিক অপারেশনাল লজিস্টিকস ব্যবস্থাপনায় পারদর্শী।</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-map-location-dot text-emerald-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">প্রাথমিক লক্ষ্যমাত্রা</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">শুরুতে ঢাকার মিরপুর ও উত্তরা এলাকাকে মডেল মডেল হিসেবে ব্যবহার করে ১০০টি আইওটি ই-বাইক নিয়ে আমাদের পাইলট প্রজেক্ট শুরু হতে যাচ্ছে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 360° In-depth Section A: Vision + How It Works -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4"> ভিশন, অবজেক্টিভ ও যেভাবে কাজ করে</h2>
+                <p class="text-gray-600">Last-Mile Connectivity সমস্যার সমাধান—সম্পূর্ণ অ্যাপ, জিপিএস (GPS) এবং আইওটি (IoT) নিয়ন্ত্রিত স্মার্ট ই-বাইক শেয়ারিং।</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                <div class="space-y-6">
+                    <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-bullseye mr-3 text-emerald-600"></i>
+                            ব্যবসার মূল ধারণা ও ভিশন (Core Concept & Vision)
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            SmartRide Dhaka হলো ঢাকা শহরের জন্য একটি অ্যাপ-ভিত্তিক, পরিবেশবান্ধব এবং সাশ্রয়ী <strong>ই-বাইক শেয়ারিং প্ল্যাটফর্ম</strong>। আমাদের লক্ষ্য হলো ঢাকা শহরের বাস স্ট্যান্ড, মেট্রো রেল স্টেশন এবং জনাকীর্ণ মোড় থেকে মানুষের গন্তব্যে যাওয়ার যে শেষ অংশের যাতায়াত কষ্ট—যা ফিন্যান্স ও লজিস্টিকসের ভাষায় <strong>Last-Mile Connectivity</strong>—তা দূর করা।
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mt-3">
+                            ঢাকার রাস্তায় রিকশা বা সিএনজির ভাড়া এখন আকাশচুম্বী এবং তারা জ্যামে আটকে থাকে। আমাদের ই-বাইকগুলো ওজনে হালকা ও ছোট হওয়ায় ট্রাফিকের মাঝখান দিয়ে বা সরু গলি দিয়ে দ্রুত গন্তব্যে পৌঁছাতে পারে—রিকশার তুলনায় প্রায় <strong>৬০% সাশ্রয়ী</strong>।
+                        </p>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-shield-heart mr-3 text-emerald-600"></i>
+                            গ্রাহকের সেফটি-ফার্স্ট অভিজ্ঞতা (Safety & Tracking)
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-location-dot mt-1 mr-3 text-emerald-600"></i>
+                                প্রতিটি রাইড এবং বাইক কেন্দ্রীয় সার্ভার থেকে <strong>লাইভ ট্র্যাক</strong> হয়।
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-triangle-exclamation mt-1 mr-3 text-emerald-600"></i>
+                                অ্যাপে থাকবে <strong>Emergency SOS Button</strong>—যেকোনো বিপদে দ্রুত সহায়তা ও নিরাপত্তা নিশ্চিত করতে।
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-user-lock mt-1 mr-3 text-emerald-600"></i>
+                                কিউআর স্ক্যান + ডিজিটাল আনলক থাকায় অননুমোদিত ব্যবহার কমে যায়।
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-diagram-project mr-3 text-emerald-600"></i>
+                            অপারেশনাল ফ্লো (How It Works - Operational Flow)
+                        </h3>
+                        <ol class="space-y-4 text-gray-700">
+                            <li class="flex">
+                                <span class="font-bold text-emerald-700 mr-3">১</span>
+                                <div><strong>রেজিস্ট্রেশন (App Registration):</strong> গ্রাহক প্লে-স্টোর থেকে SmartRide Dhaka অ্যাপ ডাউনলোড করে <strong>NID ভেরিফিকেশন</strong> সম্পন্ন করবেন।</div>
+                            </li>
+                            <li class="flex">
+                                <span class="font-bold text-emerald-700 mr-3">২</span>
+                                <div><strong>হাব খোঁজা (Find a Hub):</strong> অ্যাপের লাইভ জিপিএস ম্যাপে সবচেয়ে কাছের <strong>Smart Hub / পার্কিং জোন</strong> এবং কয়টি বাইক রেডি আছে দেখা যাবে।</div>
+                            </li>
+                            <li class="flex">
+                                <span class="font-bold text-emerald-700 mr-3">৩</span>
+                                <div><strong>স্ক্যান ও আনলক (Scan & Unlock):</strong> হাবে গিয়ে বাইকের গায়ে থাকা <strong>QR Code</strong> স্ক্যান করলে <strong>IoT Smart Lock</strong> স্বয়ংক্রিয়ভাবে আনলক হবে।</div>
+                            </li>
+                            <li class="flex">
+                                <span class="font-bold text-emerald-700 mr-3">৪</span>
+                                <div><strong>রাইড ও পার্কিং (Ride & Lock):</strong> গন্তব্যের কাছে অন্য যেকোনো স্মার্ট হাবে বাইক পার্ক করুন, অ্যাপে <strong>End Ride</strong> চাপলেই বাইক আবার লক হবে।</div>
+                            </li>
+                            <li class="flex">
+                                <span class="font-bold text-emerald-700 mr-3">৫</span>
+                                <div><strong>স্বয়ংক্রিয় পেমেন্ট (Digital Payment):</strong> রাইড শেষ হওয়ার সাথে সাথে সময় (Minutes) অনুযায়ী ভাড়া কেটে নেওয়া হবে—বিকাশ, নগদ বা ডিজিটাল ওয়ালেট থেকে।</div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-bolt mr-3 text-emerald-600"></i>
+                            ট্রান্সপোর্ট অভিজ্ঞতা (Making Transportation Easy & Seamless)
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            ঢাকার চাকুরিজীবী, শিক্ষার্থী ও প্রতিদিন যাতায়াতকারী মানুষদের জন্য এই সেবা হবে “শুধু যাতায়াত” নয়—একটি নতুন <strong>মোবিলিটি অভ্যাস</strong>। ওজনে হালকা ও কমপ্যাক্ট হওয়ায় ই-বাইকগুলো তীব্র জ্যামেও দ্রুত এগোতে পারে; বাস/সিএনজিতে যেখানে ১ কিলোমিটারে <strong>৩০–৪০ মিনিট</strong> লাগে, সেখানে ই-বাইকে সম্ভব হয় <strong>মাত্র ৫–৭ মিনিট</strong>।
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mt-3">
+                            ড্রাইভার নেই—অতএব যাত্রীরা সর্বোচ্চ স্বাধীনতা ও ব্যক্তিগত গোপনীয়তা বজায় রেখে নিজের স্বাচ্ছন্দ্যে যাতায়াত করতে পারবেন। ২৪/৭ লাইভ জিপিএস ট্র্যাকিং + আইওটি লকিং সিস্টেম সচল থাকে এবং যেকোনো জরুরি পরিস্থিতির জন্য অ্যাপে <strong>Emergency SOS Button</strong> থাকবে।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 360° In-depth Section B: প্রভাব (Consumer + Environmental + CSR) -->
+    <section id="impact" class="py-20 bg-emerald-50/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4"> মানুষের উপকার, পরিবেশগত প্রভাব ও Social Impact</h2>
+                <p class="text-gray-700">কস্ট-সাশ্রয়, সময় বাঁচানো, নিরাপত্তা এবং শহরের সবুজ ভবিষ্যৎ—সব একসাথে।</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="p-8 rounded-2xl bg-white border border-emerald-100 shadow-sm">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+                            <i class="fa-solid fa-wallet mr-3 text-emerald-600"></i>
+                            মানুষের কী কী উপকার হবে? (Consumer Benefits)
+                        </h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>অর্থনৈতিক সাশ্রয় (Cost Efficient):</strong> ঢাকায় ১ কিলোমিটার রিকশা ভাড়া যেখানে ৫০–৮০ টাকা, সেখানে আমাদের বেস ফেয়ার/আনলক ফি মাত্র ১০ টাকা এবং প্রতি মিনিট যাতায়াত খরচ ২ টাকা—ফলে যাতায়াত খরচ অর্ধেকের বেশি কমে যাবে।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>সময় সাশ্রয় (Time Saving):</strong> তীব্র জ্যামের মধ্যে বাস/সিএনজি আটকে না থেকে ই-বাইক দিয়ে <strong>জ্যাম এড়িয়ে</strong> গন্তব্যে পৌঁছানো সম্ভব—অন্তত ৩ গুণ দ্রুত।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>নিরাপত্তা ও ট্র্যাকিং (Safety & Tracking):</strong> প্রতিটি রাইড লাইভ ট্র্যাক হয়, অ্যাপে থাকবে <strong>Emergency SOS Button</strong>। ফলে নারী ও তরুণরা আরো নিরাপদভাবে স্বাধীন যাতায়াত করতে পারবেন।</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+                            <i class="fa-solid fa-hand-holding-heart mr-3 text-emerald-600"></i>
+                            সামাজিক উন্নয়ন ও দায়বদ্ধতা (Social Impact & CSR)
+                        </h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>Last-Mile connectivity সংকট দূরীকরণ:</strong> মেট্রো/বাস স্টেশন থেকে নেমে ভেতরের মূল গন্তব্যে যাওয়ার কষ্ট কমিয়ে সুশৃঙ্খল নগর যাতায়াত ব্যবস্থা তৈরি করা হবে।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>যুব কর্মসংস্থান:</strong> প্রথম বছরেই কিছু বেকার যুবকের জন্য কারিগরি ও মাঠপর্যায়ে সম্মানজনক কর্মসংস্থানের সুযোগ তৈরি হবে।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>শিক্ষার্থীদের বিশেষ ছাড় + সচেতনতামূলক ক্যাম্পেইন:</strong> পরিবেশ রক্ষায় সচেতনতা ছড়াতে ক্যাম্পেইন পরিচালনা করা হবে।</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="p-8 rounded-2xl bg-white border border-emerald-100 shadow-sm">
+                        <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+                            <i class="fa-solid fa-seedling mr-3 text-emerald-600"></i>
+                            পরিবেশের কী কী উপকার হবে? (Environmental Impact - Green Business)
+                        </h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-leaf text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>জিরো এমিশন (Zero Carbon Emission):</strong> ই-বাইক শতভাগ ব্যাটারি চালিত—কোনো কার্বন ডাই-অক্সাইড বা ক্ষতিকর ধোঁয়া বের হয় না। ঢাকার বায়ু দূষণ কমাতে সরাসরি ভূমিকা রাখবে।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-volume-xmark text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>শব্দ দূষণ নিয়ন্ত্রণ (No Noise Pollution):</strong> ফুয়েল ইঞ্জিন নেই—ফলে সম্পূর্ণ নিঃশব্দে চলবে, যা শহরের শব্দ দূষণ কমাবে।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-sun text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>Green Energy Future:</strong> পর্যায়ক্রমে চার্জিং হাবগুলোতে <strong>Solar Power</strong> স্থাপন করা হবে—গ্রিডের বিদ্যুতে চাপ না দিয়ে নবায়নযোগ্য শক্তি ব্যবহারের লক্ষ্য।</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-recycle text-emerald-600 mt-1 mr-3"></i>
+                                <div><strong>ব্যাটারি রিসাইক্লিং:</strong> লিথিয়াম-আয়ন ব্যাটারির গড় আয়ু ৩–৪ বছর। কার্যক্ষমতা কমলে তা যত্রতত্র ফেলা হবে না—অনুমোদিত ই-বর্জ্য রিসাইক্লিং প্ল্যান্টে পাঠানো হবে।</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Value / Benefits Section (Human & Environment) -->
+    <section id="benefits" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">আমাদের অনন্য সামাজিক ও পরিবেশগত প্রভাব</h2>
+                <p class="text-gray-600">SmartRide Bangladesh সাধারণ মানুষের উপকার করার পাশাপাশি ঢাকার পরিবেশের ভারসাম্য রক্ষায় অত্যন্ত প্রতিজ্ঞাবদ্ধ।</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Human Benefits -->
+                <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100 space-y-6">
+                    <h3 class="text-2xl font-bold text-emerald-800 flex items-center">
+                        <i class="fa-solid fa-users-viewfinder mr-3 text-emerald-600"></i> মানুষের কী কী উপকার হবে?
+                    </h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                            <div><strong>অবিশ্বাস্য সাশ্রয়ী ভাড়া:</strong> প্রচলিত রিকশা বা সিএনজির তুলনায় ৬০% কম খরচ। ১০ টাকা আনলক ফি এবং প্রতি মিনিট মাত্র ২ টাকা।</div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                            <div><strong>সময় বাঁচবে জ্যামমুক্ত যাতায়াতে:</strong> ছোট ও হালকা ই-বাইক হওয়ায় গলির ভেতর বা ট্রাফিকের মাঝ দিয়ে খুব দ্রুত গন্তব্যে পৌঁছানো সম্ভব।</div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                            <div><strong>সহজ ও নিরাপদ বুকিং:</strong> সম্পূর্ণ অ্যাপ এবং জিপিএস ট্র্যাকিং সিস্টেম থাকায় যাতায়াত হবে একদম নিরাপদ ও ট্র্যাকেবল।</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Environmental Benefits -->
+                <div class="p-8 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-6">
+                    <h3 class="text-2xl font-bold text-emerald-800 flex items-center">
+                        <i class="fa-solid fa-seedling mr-3 text-emerald-600"></i> পরিবেশের কী কী উপকার হবে?
+                    </h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-leaf text-emerald-600 mt-1 mr-3"></i>
+                            <div><strong>জিরো কার্বন এমিশন (Zero Emission):</strong> আমাদের বাইকগুলো শতভাগ ব্যাটারি চালিত হওয়ায় কোনো ক্ষতিকর ধোঁয়া বা গ্যাস নির্গমন করে না।</div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-leaf text-emerald-600 mt-1 mr-3"></i>
+                            <div><strong>শব্দ দূষণ মুক্ত ঢাকা:</strong> কোনো ইঞ্জিন না থাকায় এই ই-বাইকগুলো সম্পূর্ণ নিঃশব্দে চলে, যা শহরের শব্দ দূষণ কমাতে বড় ভূমিকা রাখবে।</div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-leaf text-emerald-600 mt-1 mr-3"></i>
+                            <div><strong>ইকো-ফ্রেন্ডলি ব্যাটারি রিসাইক্লিং:</strong> ব্যবহৃত লিথিয়াম ব্যাটারি যত্রতত্র না ফেলে আমরা পরিবেশ অধিদপ্তরের নিয়ম অনুযায়ী রিসাইক্লিং সেন্টারে প্রসেস করব।</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Features (Technical Details) -->
+    <section id="features" class="py-20 bg-emerald-900 text-white green-gradient">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">পণ্য ও সেবার প্রিমিয়াম ফিচারসমূহ</h2>
+                <p class="text-emerald-100">আধুনিক প্রযুক্তি ও আইসিটির ব্যবহারের মাধ্যমে সর্বোচ্চ গ্রাহক সুবিধা নিশ্চিতকরণ।</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="bg-white/10 p-6 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-qrcode text-3xl text-emerald-300 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Scan & Ride</h4>
+                    <p class="text-emerald-100 text-sm">অ্যাপ দিয়ে কিউআর কোড স্ক্যান করে ১ সেকেন্ডেই বাইক আনলক।</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-location-crosshairs text-3xl text-emerald-300 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Live GPS Tracking</h4>
+                    <p class="text-emerald-100 text-sm">কেন্দ্রীয় সার্ভার ও অ্যাপের মাধ্যমে ২৪/৭ জিপিএস নিরাপত্তা ট্র্যাকিং।</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-battery-three-quarters text-3xl text-emerald-300 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Smart Battery Swap</h4>
+                    <p class="text-emerald-100 text-sm">হাবে বসেই দ্রুত সোয়াপযোগ্য উন্নত লিথিয়াম ব্যাটারি প্রযুক্তি।</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-wallet text-3xl text-emerald-300 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Digital Payment</h4>
+                    <p class="text-emerald-100 text-sm">বিকাশ, নগদ বা যেকোনো কার্ডের মাধ্যমে স্বয়ংক্রিয় ডিজিটাল পেমেন্ট।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 360° In-depth Section C: ফিন্যান্সিয়াল হাইলাইটস (Financial Highlights) -->
+    <section id="financials" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">৩৬০° ইন-ডেপথ গাইড: ফিন্যান্সিয়াল প্রজেকশন ও লাভজনকতা (Financial Highlights)</h2>
+                <p class="text-gray-600">বিনিয়োগ, আয়, ব্রেক-ইভেন এবং IRR—সব কিছুর যুক্তিসহ চিত্র।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-12">
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <span class="text-gray-500 font-semibold text-sm">মোট বিনিয়োগ (Total Investment)</span>
+                    <h3 class="text-3xl font-bold text-emerald-700 mt-2">৳ ৭৪,৫০,০০০</h3>
+                    <p class="text-xs text-gray-400 mt-2">Equity ৳ ২৭.৫ লক্ষ + Debt ৳ ৪৭ লক্ষ</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <span class="text-gray-500 font-semibold text-sm">বাৎসরিক আয় (Estimated Revenue)</span>
+                    <h3 class="text-3xl font-bold text-emerald-700 mt-2">৳ ৫৪,০০,০০০</h3>
+                    <p class="text-xs text-gray-400 mt-2">১০০টি বাইক × দিনে ১০টি ট্রিপ × বছরে ৩,৬০,০০০ রাইড (গড় ট্রিপ ভ্যালু ১৫ টাকা)</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <span class="text-gray-500 font-semibold text-sm">IRR (Internal Rate of Return)</span>
+                    <h3 class="text-3xl font-bold text-emerald-700 mt-2">২০.১৩%</h3>
+                    <p class="text-xs text-gray-400 mt-2">ব্যাংক ঋণের সুদ (৯%) / কস্ট অফ ক্যাপিটালের চেয়ে বেশি—ফলে আকর্ষণীয় রিটার্ন।</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100">
+                    <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-arrows-left-right-to-line mr-3 text-emerald-600"></i>
+                        ব্রেক-ইভেন পয়েন্ট (Break-Even Point)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Fixed Cost বনাম Contribution Margin অনুযায়ী—প্রায় <strong>২,৮৯,৩৬০টি রাইড</strong> বা <strong>৳ ৪৩,৪০,৪০০</strong> সম্পন্ন করলেই ব্যবসা নো-লস-নো-প্রফিট জোনে চলে যাবে। আমাদের টার্গেট যেহেতু ৳ ৫৪ লক্ষ—তাই ১ম বছর থেকেই লাভের সম্ভাবনা।
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                    <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-cash-register mr-3 text-emerald-600"></i>
+                        চলতি মূলধন (Working Capital) ও বাস্তবতা
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        শুরুর দিকে আয় কম হলেও অপারেশন চলবে—এ জন্য আমরা <strong>৩ মাসের জন্য ৳ ১০ লক্ষ</strong> চলতি মূলধন/রিজার্ভ ক্যাশ রাখি। এতে শুরুতেই মেকানিক ও স্টাফদের বেতন এবং হাবের ভাড়া অনায়াসে মেটানো সম্ভব।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Summary Section (For Judges/Investors) -->
+    <section id="finance" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">আর্থিক পরিকল্পনা (Financial Analysis)</h2>
+                <p class="text-gray-600">আমাদের ব্যবসায়ের টেকসই ও লাভজনক আর্থিক মডেলের বাৎসরিক সংক্ষিপ্ত প্রক্ষেপণ।</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-12">
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <span class="text-gray-500 font-semibold text-sm">সর্বমোট প্রাক্কলিত বিনিয়োগ</span>
+                    <h3 class="text-3xl font-bold text-emerald-700 mt-2">৳ ৭৪,৫০,০০০</h3>
+                    <p class="text-xs text-gray-400 mt-2">স্থায়ী সম্পদ, ব্যবসাপূর্ব খরচ ও ৩ মাসের ওয়ার্কিং ক্যাপিটাল সহ</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <span class="text-gray-500 font-semibold text-sm">১ম বছরের প্রাক্কলিত আয় (Sales)</span>
+                    <h3 class="text-3xl font-bold text-emerald-700 mt-2">৳ ৫৪,০০,০০০</h3>
+                    <p class="text-xs text-gray-400 mt-2">১০০টি বাইক থেকে বাৎসরিক ৩,৬০,০০০টি সফল রাইডের ভিত্তিতে</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <span class="text-gray-500 font-semibold text-sm">ইন্টারনাল রেট অব রিটার্ন (IRR)</span>
+                    <h3 class="text-3xl font-bold text-emerald-700 mt-2">২০.১৩%</h3>
+                    <p class="text-xs text-gray-400 mt-2">যা ক্যাপিটাল কস্ট বা ব্যাংক ইন্টারেস্ট রেটের চেয়ে অনেক বেশি</p>
+                </div>
+            </div>
+
+            <!-- Ratios Table -->
+            <div class="max-w-4xl mx-auto overflow-x-auto bg-white rounded-2xl shadow-sm border border-emerald-100">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-emerald-50 text-emerald-800 font-bold">
+                            <th class="p-4 pl-6">Financial Ratios</th>
+                            <th class="p-4">সূত্র (Formula)</th>
+                            <th class="p-4 pr-6 text-right">ফলাফল (১ম বছর)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-gray-600 text-sm">
+                        <tr>
+                            <td class="p-4 pl-6 font-semibold text-gray-900">Gross Profit Margin</td>
+                            <td class="p-4">Gross Profit / Net Sales</td>
+                            <td class="p-4 pr-6 text-right text-emerald-600 font-bold">৪৩.৪৭%</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 pl-6 font-semibold text-gray-900">Net Profit Margin</td>
+                            <td class="p-4">Earnings After Taxes / Net Sales</td>
+                            <td class="p-4 pr-6 text-right text-emerald-600 font-bold">১২.৫৮%</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 pl-6 font-semibold text-gray-900">Current Ratio</td>
+                            <td class="p-4">Current Assets / Current Liabilities</td>
+                            <td class="p-4 pr-6 text-right text-emerald-600 font-bold">৪.৯৭ : ১</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 pl-6 font-semibold text-gray-900">Break-Even Sales (Annual)</td>
+                            <td class="p-4">Fixed Cost / Contribution Margin Ratio</td>
+                            <td class="p-4 pr-6 text-right text-emerald-600 font-bold">৳ ৪৩,৪০,৪০০</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 360° In-depth Section D: ঝুঁকি ও মোকাবিলা (Risk Management) -->
+    <section id="risks" class="py-20 bg-emerald-50/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ঝুঁকি ও মোকাবিলার উপায় (Risk Management)</h2>
+                <p class="text-gray-700">যেকোনো ব্যবসায় ঝুঁকি থাকবে—মূল বিষয় হলো দ্রুত, প্রযুক্তিভিত্তিক এবং বাস্তবসম্মতভাবে তা সামলানো।</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-user-ninja mr-3 text-emerald-600"></i>
+                        ঝুঁকি ১: চুরি বা বাইকের ক্ষতি (Theft or Vandalism)
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-lock mt-1 mr-3 text-emerald-600"></i>
+                            প্রতিটি বাইকে <strong>লুকানো GPS ট্র্যাকার</strong> এবং <strong>IoT Smart Lock</strong> থাকবে।
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-bell mt-1 mr-3 text-emerald-600"></i>
+                            কেউ জোরপূর্বক বাইক হাবের বাইরে নিয়ে যাওয়ার চেষ্টা করলে কেন্দ্রীয় ড্যাশবোর্ডে অ্যালার্ম বাজবে।
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-ban mt-1 mr-3 text-emerald-600"></i>
+                            চাকার চলাচল <strong>স্বয়ংক্রিয়ভাবে লক</strong> হয়ে যাবে।
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-battery-half mr-3 text-emerald-600"></i>
+                        ঝুঁকি ২: ব্যাটারি নষ্ট হওয়া বা চার্জ শেষ (Battery Drainage)
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-arrows-rotate mr-3 text-emerald-600"></i>
+                            থাকবে <strong>Smart Battery Swapping</strong> প্রযুক্তি।
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-motorcycle mr-3 text-emerald-600"></i>
+                            আমাদের ফিল্ড অপারেটররা (Swappers) ভ্যান/টিম নিয়ে রাস্তায় থাকবে।
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-clock mr-3 text-emerald-600"></i>
+                            অ্যাপে যেসব বাইকের চার্জ <strong>২০%-এর নিচে</strong> দেখাবে, সেগুলোর ব্যাটারি <strong>১ মিনিটে বদলে</strong> নতুন চার্জড ব্যাটারি লাগিয়ে দেওয়া হবে।
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-scale-balanced mr-3 text-emerald-600"></i>
+                        ঝুঁকি ৩: আইনী জটিলতা বা লাইসেন্স (Regulatory Issues)
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-file-circle-check mt-1 mr-3 text-emerald-600"></i>
+                            সরকারী নতুন <strong>ইলেকট্রিক ভেহিকল নীতিমালা</strong> মেনে চলা হবে।
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-building mt-1 mr-3 text-emerald-600"></i>
+                            BRTA এবং সিটি কর্পোরেশন থেকে যথাযথ <strong>রুট পারমিট</strong> ও ই-বাইক পরিচালনার অনুমোদন নিয়ে সম্পূর্ণ আইনীভাবে কার্যক্রম চালানো হবে।
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center space-y-4">
+            <div class="flex justify-center items-center space-x-2 text-white">
+                <i class="fa-solid fa-bicycle text-emerald-500 text-2xl"></i>
+                <span class="text-xl font-bold font-['Poppins']">SmartRide <span class="text-emerald-500">Bangladesh</span></span>
+            </div>
+            <p class="text-sm">স্মার্ট বাংলাদেশ ২০৪১ ভিশনের সাথে পরিবেশবান্ধব এবং সাশ্রয়ী গ্রীন ট্রান্সপোর্টেশন নেটওয়ার্ক।</p>
+            <div class="text-xs text-gray-600 pt-4">
+                &copy; 2026 SmartRide Bangladaesh. All Rights Reserved. Designed for SME Business Pitch.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal-on-scroll animation using IntersectionObserver
+        (function () {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) return;
+
+            const els = document.querySelectorAll('.reveal');
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((e) => {
+                        if (e.isIntersecting) e.target.classList.add('is-visible');
+                    });
+                },
+                { threshold: 0.15 }
+            );
+
+            els.forEach((el) => io.observe(el));
+        })();
+    </script>
+</body>
+</html>
